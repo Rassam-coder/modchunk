@@ -1,0 +1,60 @@
+plugins {
+	// 'net.fabricmc.fabric-loom' is the Loom plugin ID for UNOBFUSCATED
+	// Minecraft (26.1 and newer). Obfuscated versions (<= 1.21.11) used the
+	// legacy 'fabric-loom' ID plus a mappings dependency -- neither applies here.
+	id 'net.fabricmc.fabric-loom' version "${loom_version}"
+	id 'maven-publish'
+}
+
+version = project.mod_version
+group = project.maven_group
+
+base {
+	archivesName = project.archives_base_name
+}
+
+repositories {
+	// Loom adds the Fabric and Minecraft repositories automatically.
+	mavenCentral()
+}
+
+dependencies {
+	// Minecraft 26.x ships with official (Mojang) names -> no mappings line.
+	minecraft "com.mojang:minecraft:${project.minecraft_version}"
+	modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+
+	// Fabric API: events used by this mod (lifecycle, tick, chunk, block-break).
+	modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
+
+	// Plain JUnit 5 for the pure coordinate-math tests (no Minecraft classes
+	// are touched by these tests, so they run without a game environment).
+	testImplementation platform("org.junit:junit-bom:${project.junit_version}")
+	testImplementation 'org.junit.jupiter:junit-jupiter'
+	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+test {
+	useJUnitPlatform()
+}
+
+processResources {
+	inputs.property 'version', project.version
+
+	filesMatching('fabric.mod.json') {
+		expand 'version': project.version
+	}
+}
+
+java {
+	// Minecraft 26.x requires Java 25 (see minecraft.wiki: Java Edition 26.1).
+	sourceCompatibility = JavaVersion.VERSION_25
+	targetCompatibility = JavaVersion.VERSION_25
+
+	withSourcesJar()
+}
+
+jar {
+	from('LICENSE') {
+		rename { "${it}_${project.base.archivesName.get()}" }
+	}
+}

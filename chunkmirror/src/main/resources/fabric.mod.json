@@ -1,0 +1,26 @@
+{
+	"schemaVersion": 1,
+	"id": "chunkmirror",
+	"version": "${version}",
+	"name": "Chunk Mirror",
+	"description": "Mirrors player block placements and breaks to the same chunk-local coordinates in every loaded chunk, across every dimension.",
+	"authors": [
+		"primmato"
+	],
+	"license": "MIT",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.primmato.chunkmirror.ChunkMirrorMod"
+		]
+	},
+	"mixins": [
+		"chunkmirror.mixins.json"
+	],
+	"depends": {
+		"fabricloader": ">=0.16.0",
+		"fabric-api": "*",
+		"minecraft": "~26.2",
+		"java": ">=25"
+	}
+}
